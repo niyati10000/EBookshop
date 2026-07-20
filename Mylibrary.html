@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Library - The Book Nook</title>
+  <!-- Magic Backend Services -->
+  <script src="js/database/db.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script>
+      AuthService.protectRoute();
+  </script>
+  <script src="js/theme.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+    
+    :root {
+      --gold: #FFD700;
+      --purple: #6A0DAD;
+      --deep-blue: #0A0E3F;
+      --twilight: #1A1C4D;
+    }
+
+    body {
+      font-family: 'Fauna One', serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--deep-blue);
+      color: #f0f0f0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(106,13,173,0.1) 0%, transparent 20%),
+        url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    header {
+      position: relative;
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(10,14,63,0.9), rgba(26,28,77,0.7));
+      border-bottom: 2px solid var(--gold);
+      font-family: 'Cinzel Decorative', cursive;
+      color: var(--gold);
+      font-size: 2.2rem;
+      text-shadow: 0 0 10px rgba(255,215,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      background: rgba(26, 28, 77, 0.5);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 15px;
+      padding: 5px 12px;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    nav ul li a:hover {
+      color: var(--gold);
+      text-shadow: 0 0 8px var(--gold);
+      background: rgba(106,13,173,0.3);
+    }
+
+    .library-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .book-card {
+      background-color: rgba(26, 28, 77, 0.6);
+      border: 1px solid rgba(255,215,0,0.2);
+      box-shadow: 0 0 20px rgba(106,13,173,0.3);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+      border-color: var(--gold);
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      background-color: rgba(10, 14, 63, 0.5);
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    .book-info {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-info h3 {
+      margin: 0 0 5px 0;
+      font-size: 1.15rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .book-info p {
+      margin: 5px 0 15px;
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    /* PDF download button */
+    .pdf-download {
+      display: block;
+      text-align: center;
+      background-color: var(--purple);
+      color: white;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'Cinzel Decorative', cursive;
+      font-weight: bold;
+      border: 1px solid var(--gold);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .pdf-download:hover {
+      filter: brightness(1.2);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(10, 14, 63, 0.9);
+    }
+
+    .modal-content {
+      margin: 3% auto;
+      width: 85%;
+      max-width: 1100px;
+      height: 85vh;
+      background-color: white;
+      padding: 0;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 25px var(--gold);
+      position: relative;
+    }
+
+    .modal-content iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .close {
+      position: absolute;
+      top: -35px;
+      right: 0px;
+      font-size: 2.2rem;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .close:hover {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+<header>📚 The Tomes Vault</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="Contactus.html">Contact Us</a></li>
+    <li><a href="Aboutus.html">About Us</a></li>
+    <li><a href="Mylibrary.html">My Library</a></li>
+    <li><a href="purchased.html">Purchased Books</a></li>
+    <li><a href="wishlist.html">Wishlist</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+  </ul>
+</nav>
+
+<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
+    <div style="color: var(--gold);">
+        ⚡ Wizard Identity: <span id="wizardName" style="color: white; font-weight: bold;"></span> 
+        (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
+    </div>
+    <div style="display: flex; gap: 15px;">
+        <a id="adminPortalLink" href="admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
+        <a href="#" onclick="AuthService.logout()" style="color: #ff4d4d; text-decoration: none; font-weight: bold;">🚪 Cast Log-Out</a>
+    </div>
+</div>
+
+<div class="library-container">
+  <!-- Book 1 -->
+  <div class="book-card">
+    <img class="book-cover" src="midnight.jpg" alt="The Midnight Library Cover">
+    <div class="book-info">
+      <h3>The Midnight Library</h3>
+      <p>by Matt Haig</p>
+      <a href="midnight.pdf" class="pdf-download" download="The Midnight Library - Matt Haig.pdf">Download PDF</a>
+      <button onclick="openPDF('midnight.pdf')" class="pdf-download">Read Online</button>
+    </div>
+  </div>
+
+  <!-- Book 2 -->
+  <div class="book-card">
+    <img class="book-cover" src="you.png" alt="You Are a Badass Cover">
+    <div class="book-info">
+      <h3>You Are a Badass</h3>
+      <p>by Jen Sincero</p>
+      <a href="you.pdf" class="pdf-download" download="You Are a Badass - Jen Sincero.pdf">Download PDF</a>
+      <button onclick="openPDF('you.pdf')" class="pdf-download">Read Online</button>
+    </div>
+  </div>
+
+  <!-- Book 3 -->
+  <div class="book-card">
+    <img class="book-cover" src="slient.jpg" alt="The Silent Patient Cover">
+    <div class="book-info">
+      <h3>The Silent Patient</h3>
+      <p>by Alex Michaelides</p>
+      <a href="slient.pdf" class="pdf-download" download="The Silent Patient - Alex Michaelides.pdf">Download PDF</a>
+      <button onclick="openPDF('slient.pdf')" class="pdf-download">Read Online</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for reading PDF -->
+<div id="pdfModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closePDF()">&times;</span>
+    <iframe id="pdfFrame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Load profile
+    const user = AuthService.getCurrentUser();
+    if (user) {
+        document.getElementById('wizardName').innerText = user.fullName || user.username;
+        document.getElementById('wizardHouse').innerText = user.house;
+        
+        if (user.role === 'admin') {
+            document.getElementById('adminPortalLink').style.display = 'inline-block';
+        }
+    }
+  });
+
+  function openPDF(file) {
+    document.getElementById("pdfModal").style.display = "block";
+    document.getElementById("pdfFrame").src = file;
+  }
+
+  function closePDF() {
+    document.getElementById("pdfModal").style.display = "none";
+    document.getElementById("pdfFrame").src = "";
+  }
+
+  // Close modal on outside click
+  window.onclick = function(event) {
+    const modal = document.getElementById("pdfModal");
+    if (event.target === modal) {
+      closePDF();
+    }
+  };
+</script>
+
+</body>
+</html>

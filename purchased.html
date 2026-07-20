@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Purchased Books - The Book Nook</title>
+  <!-- Magic Backend Services -->
+  <script src="js/database/db.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script>
+      AuthService.protectRoute();
+  </script>
+  <script src="js/services/orderService.js"></script>
+  <script src="js/theme.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+    
+    :root {
+      --gold: #FFD700;
+      --purple: #6A0DAD;
+      --deep-blue: #0A0E3F;
+      --twilight: #1A1C4D;
+    }
+
+    body {
+      font-family: 'Fauna One', serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--deep-blue);
+      color: #f0f0f0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(106,13,173,0.1) 0%, transparent 20%),
+        url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    header {
+      position: relative;
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(10,14,63,0.9), rgba(26,28,77,0.7));
+      border-bottom: 2px solid var(--gold);
+      font-family: 'Cinzel Decorative', cursive;
+      color: var(--gold);
+      font-size: 2.2rem;
+      text-shadow: 0 0 10px rgba(255,215,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      background: rgba(26, 28, 77, 0.5);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 15px;
+      padding: 5px 12px;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    nav ul li a:hover {
+      color: var(--gold);
+      text-shadow: 0 0 8px var(--gold);
+      background: rgba(106,13,173,0.3);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .purchase-card {
+      background-color: rgba(26, 28, 77, 0.6);
+      border: 1px solid rgba(255,215,0,0.2);
+      box-shadow: 0 0 20px rgba(106,13,173,0.3);
+      border-radius: 15px;
+      display: flex;
+      margin-bottom: 30px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .purchase-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(255,215,0,0.3);
+      border-color: var(--gold);
+    }
+
+    .book-cover {
+      width: 180px;
+      height: 250px;
+      object-fit: cover;
+      border-right: 2px solid rgba(255,215,0,0.2);
+    }
+
+    .purchase-details {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .purchase-details h2 {
+      margin-top: 0;
+      color: var(--gold);
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.4rem;
+      text-shadow: 0 0 8px rgba(255,215,0,0.3);
+    }
+
+    .purchase-details p {
+      margin: 6px 0;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    .status {
+      padding: 6px 15px;
+      background-color: var(--purple);
+      color: white;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 0.85em;
+      font-weight: bold;
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    /* Delivery Timeline Progress Bar */
+    .timeline-container {
+      margin-top: 15px;
+      padding: 10px 0;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 5%;
+      right: 5%;
+      height: 3px;
+      background-color: rgba(255,215,0,0.15);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+
+    .timeline-progress {
+      position: absolute;
+      top: 50%;
+      left: 5%;
+      height: 3px;
+      background-color: var(--gold);
+      z-index: 2;
+      transform: translateY(-50%);
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    .timeline-step {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #0A0E3F;
+      border: 2px solid rgba(255,215,0,0.3);
+      z-index: 3;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-step.active {
+      background-color: var(--gold);
+      border-color: white;
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .timeline-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #999;
+      font-weight: bold;
+    }
+
+    .timeline-labels span.active {
+      color: var(--gold);
+      text-shadow: 0 0 5px rgba(255,215,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+<header>📦 Your Purchased Tomes</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="Contactus.html">Contact Us</a></li>
+    <li><a href="Aboutus.html">About Us</a></li>
+    <li><a href="Mylibrary.html">My Library</a></li>
+    <li><a href="purchased.html">Purchased Books</a></li>
+    <li><a href="wishlist.html">Wishlist</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+  </ul>
+</nav>
+
+<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
+    <div style="color: var(--gold);">
+        ⚡ Wizard Identity: <span id="wizardName" style="color: white; font-weight: bold;"></span> 
+        (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
+    </div>
+    <div style="display: flex; gap: 15px;">
+        <a id="adminPortalLink" href="admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
+        <a href="#" onclick="AuthService.logout()" style="color: #ff4d4d; text-decoration: none; font-weight: bold;">🚪 Cast Log-Out</a>
+    </div>
+</div>
+
+<div class="container" id="ordersContainer">
+  <!-- Orders will be rendered here dynamically -->
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Load profile
+    const user = AuthService.getCurrentUser();
+    if (user) {
+        document.getElementById('wizardName').innerText = user.fullName || user.username;
+        document.getElementById('wizardHouse').innerText = user.house;
+        
+        if (user.role === 'admin') {
+            document.getElementById('adminPortalLink').style.display = 'inline-block';
+        }
+        
+        // Load user orders
+        renderUserOrders(user.id);
+    }
+  });
+
+  function renderUserOrders(userId) {
+    const container = document.getElementById("ordersContainer");
+    const orders = OrderService.getOrdersByUser(userId);
+
+    if (orders.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; margin-top: 50px;">
+          <p style="font-size: 1.2rem; color: #ccc;">No owl shipments logged for your wizard account. 🦉</p>
+          <a href="shop.html" style="color: var(--gold); font-family: 'Cinzel Decorative', cursive; text-decoration: none; font-weight: bold; margin-top: 15px; display: inline-block; border: 1px solid var(--gold); padding: 10px 20px; border-radius: 20px;">Browse Shop</a>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = '';
+
+    // Loop through orders (most recent first)
+    orders.reverse().forEach(ord => {
+      ord.items.forEach(item => {
+        // Compute timeline percentages and active step nodes
+        let progressWidth = '0%';
+        let step1 = 'active';
+        let step2 = '';
+        let step3 = '';
+
+        if (ord.status === 'Flying in Transit') {
+          progressWidth = '50%';
+          step2 = 'active';
+        } else if (ord.status === 'Delivered') {
+          progressWidth = '100%';
+          step2 = 'active';
+          step3 = 'active';
+        }
+
+        const card = document.createElement("div");
+        card.className = "purchase-card";
+        
+        card.innerHTML = `
+          <img src="${item.imgSrc || 'book1.jpg'}" alt="Book Cover" class="book-cover" onerror="this.src='book1.jpg'">
+          <div class="purchase-details">
+            <div>
+              <h2>${item.title}</h2>
+              <p><strong>Author:</strong> ${item.author || 'Unknown'}</p>
+              <p><strong>Order ID:</strong> ${ord.orderId}</p>
+              <p><strong>Purchased On:</strong> ${ord.date}</p>
+              <p><strong>Status description:</strong> ${ord.deliveryStatus}</p>
+            </div>
+            
+            <div class="timeline-container">
+              <div class="timeline">
+                <div class="timeline-progress" style="width: ${progressWidth}"></div>
+                <div class="timeline-step ${step1}"></div>
+                <div class="timeline-step ${step2}"></div>
+                <div class="timeline-step ${step3}"></div>
+              </div>
+              <div class="timeline-labels">
+                <span class="${step1}">Order Confirmed</span>
+                <span class="${step2}">Dispatched by Owl</span>
+                <span class="${step3}">Delivered</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+              <span class="status">${ord.status}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    });
+  }
+</script>
+</body>
+</html>

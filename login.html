@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform 9¾ Login - The Enchanted Archive</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+        
+        :root {
+            --gold: #FFD700;
+            --purple: #6A0DAD;
+            --deep-blue: #0A0E3F;
+            --twilight: #1A1C4D;
+        }
+
+        body {
+            font-family: 'Fauna One', serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--deep-blue);
+            color: #f0f0f0;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255,215,0,0.08) 0%, transparent 20%),
+                radial-gradient(circle at 85% 85%, rgba(106,13,173,0.08) 0%, transparent 20%),
+                url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background-color: rgba(10, 14, 63, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.5);
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--gold);
+            margin: 20px;
+            position: relative;
+            animation: containerGlow 4s infinite alternate;
+        }
+
+        @keyframes containerGlow {
+            0% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); }
+            100% { box-shadow: 0 0 40px rgba(106, 13, 173, 0.6); }
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 0.95rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input {
+            padding: 12px;
+            background: rgba(26, 28, 77, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+            background: rgba(26, 28, 77, 0.8);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--gold), var(--purple));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        .footer-link a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link a:hover {
+            text-shadow: 0 0 8px var(--gold);
+            color: white;
+        }
+
+        .test-accounts {
+            margin-top: 25px;
+            padding: 12px;
+            background: rgba(26, 28, 77, 0.4);
+            border-radius: 8px;
+            border: 1px dashed rgba(255, 215, 0, 0.3);
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+
+        .test-accounts h4 {
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-family: 'Cinzel Decorative', cursive;
+        }
+
+        /* Sparkle float */
+        .sparkle-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(106,13,173,0.5) 0%, transparent 70%);
+            pointer-events: none;
+            animation: pulse-orb 4s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="sparkle-orb" style="width: 120px; height: 120px; left: -40px; bottom: -40px;"></div>
+        <div class="sparkle-orb" style="width: 80px; height: 80px; right: -20px; top: -20px; animation-delay: 2.5s;"></div>
+
+        <h2>Platform 9¾</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Owl Address (Username)</label>
+                <input type="text" id="username" placeholder="e.g., chosenone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Security Spell (Password)</label>
+                <input type="password" id="password" placeholder="Enter secret keys" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Reveal Portal</button>
+        </form>
+
+        <div class="test-accounts">
+            <h4>🗝️ Ministry Credentials (Test Credentials):</h4>
+            • <strong>Admin (Shopkeeper)</strong>: username: <code>admin</code> | password: <code>123</code><br>
+            • <strong>User (Student)</strong>: username: <code>user</code> | password: <code>123</code>
+        </div>
+
+        <div class="footer-link">
+            First time in Gringotts? <a href="signup.html">Register Scroll</a>
+        </div>
+    </div>
+
+    <!-- DB and AuthService Scripts -->
+    <script src="js/database/db.js"></script>
+    <script src="js/services/authService.js"></script>
+    <script src="js/theme.js"></script>
+
+    <script>
+        // Redirect if already logged in
+        if (AuthService.getCurrentUser()) {
+            const user = AuthService.getCurrentUser();
+            if (user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Form Submit
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            const response = AuthService.login(username, password);
+
+            if (response.success) {
+                const user = response.user;
+                if (user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                alert(response.message);
+            }
+        });
+    </script>
+</body>
+</html>

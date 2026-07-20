@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Fiction Books</title>
+    <!-- Magic Backend Services -->
+    <script src="js/database/db.js"></script>
+    <script src="js/services/authService.js"></script>
+    <script>
+        AuthService.protectRoute();
+    </script>
+    <script src="js/theme.js"></script>
+    <style>
+        nav {
+          background: rgba(26, 28, 77, 0.7);
+          padding: 12px 0;
+          border-bottom: 1px solid rgba(255,215,0,0.2);
+          position: relative;
+          z-index: 999;
+        }
+        nav ul {
+          list-style: none;
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          padding: 0;
+          margin: 0;
+        }
+        nav ul li a {
+          color: white;
+          text-decoration: none;
+          font-weight: bold;
+          font-family: sans-serif;
+          font-size: 14px;
+          padding: 5px 12px;
+          transition: all 0.3s ease;
+          border-radius: 15px;
+        }
+        nav ul li a:hover {
+          color: #ffd700;
+          background: rgba(255,215,0,0.15);
+        }
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #eaeaea;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 20px;
+        }
+        .book {
+            background-color: white;
+            width: 200px;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .book:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .book img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .book-title {
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .book-description {
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="Contactus.html">Contact Us</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="Mylibrary.html">My Library</a></li>
+      <li><a href="purchased.html">Purchased Books</a></li>
+      <li><a href="wishlist.html">Wishlist</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+  </nav>
+    <header>
+        <h1>Non-Fiction Books</h1>
+    </header>
+    <div class="book-container">
+        <!-- Book 1 -->
+        <div class="book">
+            <img src="michele.jpg" alt="Book 1">
+            <div class="book-title">The Art of Science</div>
+            <div class="book-description">Exploring the beauty and intricacies of scientific discoveries.</div>
+        </div>
+        <!-- Book 2 -->
+        <div class="book">
+            <img src="david.jpg" alt="Book 2">
+            <div class="book-title">Historical Perspectives</div>
+            <div class="book-description">A deep dive into the events that shaped our world.</div>
+        </div>
+        <!-- Book 3 -->
+        <div class="book">
+            <img src="pencil.jpg" alt="Book 3">
+            <div class="book-title">Mindful Living</div>
+            <div class="book-description">Techniques and philosophies for a balanced life.</div>
+        </div>
+        <!-- Book 4 -->
+        <div class="book">
+            <img src="immortal.jpg" alt="Book 4">
+            <div class="book-title">Economics Explained</div>
+            <div class="book-description">Understanding the forces that drive our economies.</div>
+        </div>
+        <!-- Book 5 -->
+        <div class="book">
+            <img src="humankind.jpg" alt="Book 5">
+            <div class="book-title">Culinary Journeys</div>
+            <div class="book-description">A gastronomic tour around the globe.</div>
+        </div>
+    </div>
+</body>
+</html>

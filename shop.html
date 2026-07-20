@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Book Nook - Shop</title>
+    <!-- Magic Backend Services -->
+    <script src="js/database/db.js"></script>
+    <script src="js/services/authService.js"></script>
+    <script>
+        AuthService.protectRoute();
+    </script>
+    <script src="js/services/bookService.js"></script>
+    <script src="js/theme.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+        
+        :root {
+            --gold: #FFD700;
+            --purple: #6A0DAD;
+            --deep-blue: #0A0E3F;
+            --twilight: #1A1C4D;
+        }
+
+        body {
+            font-family: 'Fauna One', serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--deep-blue);
+            color: #f0f0f0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(106,13,173,0.1) 0%, transparent 20%),
+                url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        header {
+            position: relative;
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(10,14,63,0.9), rgba(26,28,77,0.7));
+            border-bottom: 2px solid var(--gold);
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--gold);
+            font-size: 2.2rem;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background: rgba(26, 28, 77, 0.5);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 15px;
+            padding: 5px 12px;
+            transition: all 0.3s ease;
+            border-radius: 15px;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+            text-shadow: 0 0 8px var(--gold);
+            background: rgba(106,13,173,0.3);
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .book {
+            background-color: rgba(26, 28, 77, 0.6);
+            border: 1px solid rgba(255,215,0,0.2);
+            box-shadow: 0 0 20px rgba(106,13,173,0.3);
+            padding: 18px;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .book img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255,215,0,0.4);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+        }
+
+        .book:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+            border-color: var(--gold);
+        }
+
+        .book:hover img {
+            transform: rotateY(10deg) scale(1.05);
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .price {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background-color: rgba(10, 14, 63, 0.95);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            font-weight: bold;
+            font-size: 1rem;
+            z-index: 5;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .book.clicked .price {
+            transform: translateX(-50%) scale(1);
+        }
+
+        .title {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            min-height: 40px;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(10, 14, 63, 0.8);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover {
+            background: rgba(106,13,173,0.8);
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .wishlist-btn.saved::before {
+            content: '❤️';
+        }
+
+        .wishlist-btn::before {
+            content: '🤍';
+        }
+
+        .buy-now {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px 20px;
+            background: linear-gradient(to right, var(--purple), var(--deep-blue));
+            color: white;
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            font-weight: bold;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-now:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 12px var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+<header>The Enchanted Archive - Shop</header>
+
+<nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="Contactus.html">Contact Us</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="Mylibrary.html">My Library</a></li>
+      <li><a href="purchased.html">Purchased Books</a></li>
+      <li><a href="wishlist.html">Wishlist</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+</nav>
+
+<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
+    <div style="color: var(--gold);">
+        ⚡ Wizard Identity: <span id="wizardName" style="color: white; font-weight: bold;"></span> 
+        (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
+    </div>
+    <div style="display: flex; gap: 15px;">
+        <a id="adminPortalLink" href="admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
+        <a href="#" onclick="AuthService.logout()" style="color: #ff4d4d; text-decoration: none; font-weight: bold;">🚪 Cast Log-Out</a>
+    </div>
+</div>
+
+<div class="book-grid" id="bookGrid">
+    <!-- Rendered dynamically -->
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Load Wizard Profile Badge
+        const user = AuthService.getCurrentUser();
+        if (user) {
+            document.getElementById('wizardName').innerText = user.fullName || user.username;
+            document.getElementById('wizardHouse').innerText = user.house;
+            
+            // If admin, show admin link
+            if (user.role === 'admin') {
+                document.getElementById('adminPortalLink').style.display = 'inline-block';
+            }
+        }
+
+        // Render dynamic books catalog
+        renderShopCatalog();
+    });
+
+    function renderShopCatalog() {
+        const bookGrid = document.getElementById("bookGrid");
+        const books = BookService.getBooks();
+        bookGrid.innerHTML = '';
+
+        if (books.length === 0) {
+            bookGrid.innerHTML = `<p style="font-size:1.2rem; color: #ccc; grid-column: 1/-1; text-align:center;">The archives are currently empty.</p>`;
+            return;
+        }
+
+        const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        books.forEach(book => {
+            const isSaved = wishlist.some(b => b.title === book.title);
+            const savedClass = isSaved ? 'saved' : '';
+
+            const bookDiv = document.createElement('div');
+            bookDiv.className = 'book';
+            bookDiv.setAttribute('onclick', 'togglePrice(this)');
+            
+            bookDiv.innerHTML = `
+                <button class="wishlist-btn ${savedClass}" onclick="event.stopPropagation(); toggleWishlist(this, '${book.id}')"></button>
+                <img src="${book.imgSrc}" alt="${book.title}" onerror="this.src='book1.jpg'">
+                <div class="title">${book.title}</div>
+                <div class="price">₹${book.price}</div>
+                <button class="buy-now" onclick="event.stopPropagation(); buyNow('${book.id}')">Buy Now</button>
+            `;
+            bookGrid.appendChild(bookDiv);
+        });
+    }
+
+    function togglePrice(bookElement) {
+        bookElement.classList.toggle('clicked');
+    }
+
+    function toggleWishlist(btn, bookId) {
+        btn.classList.toggle('saved');
+        const book = BookService.getBook(bookId);
+        if (!book) return;
+
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        const exists = wishlist.find(b => b.title === book.title);
+
+        if (exists) {
+            // Remove from wishlist
+            wishlist = wishlist.filter(b => b.title !== book.title);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        } else {
+            // Add to wishlist - saving correct keys
+            wishlist.push({ 
+                title: book.title, 
+                imgSrc: book.imgSrc, 
+                price: book.price,
+                author: book.author || 'Unknown Author'
+            });
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        }
+    }
+
+    function buyNow(bookId) {
+        const book = BookService.getBook(bookId);
+        if (book) {
+            // Save correct key name 'checkoutItem' matching checkout.html
+            localStorage.setItem('checkoutItem', JSON.stringify(book));
+            window.location.href = 'checkout.html';
+        }
+    }
+</script>
+</body>
+</html>

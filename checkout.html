@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - The Book Nook</title>
+  <!-- Magic Backend Services -->
+  <script src="js/database/db.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script>
+      AuthService.protectRoute();
+  </script>
+  <script src="js/services/orderService.js"></script>
+  <script src="js/theme.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+    
+    :root {
+      --gold: #FFD700;
+      --purple: #6A0DAD;
+      --deep-blue: #0A0E3F;
+      --twilight: #1A1C4D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Fauna One', serif;
+      background-color: var(--deep-blue);
+      color: #f0f0f0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(106,13,173,0.1) 0%, transparent 20%),
+        url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    header {
+      position: relative;
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(10,14,63,0.9), rgba(26,28,77,0.7));
+      border-bottom: 2px solid var(--gold);
+      font-family: 'Cinzel Decorative', cursive;
+      color: var(--gold);
+      font-size: 2.2rem;
+      text-shadow: 0 0 10px rgba(255,215,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      background: rgba(26, 28, 77, 0.5);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 15px;
+      padding: 5px 12px;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    nav ul li a:hover {
+      color: var(--gold);
+      text-shadow: 0 0 8px var(--gold);
+      background: rgba(106,13,173,0.3);
+    }
+
+    .checkout-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: rgba(10, 14, 63, 0.85);
+      backdrop-filter: blur(5px);
+      border-radius: 16px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 30px rgba(106, 13, 173, 0.4);
+    }
+
+    h2, h3 {
+      font-family: 'Cinzel Decorative', cursive;
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(255,215,0,0.4);
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+    }
+
+    .section {
+      margin-top: 30px;
+      border-bottom: 1px solid rgba(255,215,0,0.1);
+      padding-bottom: 20px;
+    }
+
+    .summary ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .summary li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(255,215,0,0.2);
+      font-size: 1.1rem;
+    }
+
+    .summary p {
+      text-align: right;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-top: 15px;
+      color: var(--gold);
+    }
+
+    input[type="text"], input[type="password"] {
+      padding: 12px;
+      background: rgba(26, 28, 77, 0.5);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      width: 100%;
+      margin-top: 8px;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .payment-methods label {
+      display: block;
+      margin: 12px 0;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .payment-fields {
+      background: rgba(26, 28, 77, 0.4);
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      margin-top: 15px;
+    }
+
+    .place-order button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(to right, #00b894, var(--purple));
+      border: 1px solid var(--gold);
+      color: white;
+      font-size: 1.2rem;
+      font-family: 'Cinzel Decorative', cursive;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .place-order button:hover {
+      filter: brightness(1.2);
+      box-shadow: 0 0 15px var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Spell casting Payment Processing Modal */
+    .spell-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(10, 14, 63, 0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .snitch-loader {
+      animation: spinSnitch 1.5s linear infinite;
+      margin-bottom: 25px;
+    }
+
+    @keyframes spinSnitch {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Vintage Invoice Parchment */
+    .parchment-invoice {
+      display: none;
+      background: #f4edd8;
+      color: #372810;
+      border: 2px solid #8c6a3c;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 0 40px #e6dbb8;
+      border-radius: 4px;
+      max-width: 550px;
+      margin: 40px auto;
+      padding: 40px;
+      font-family: 'Times New Roman', serif;
+      line-height: 1.5;
+    }
+
+    .parchment-invoice h1 {
+      font-family: 'Cinzel Decorative', cursive;
+      color: #5c3c10;
+      text-align: center;
+      border-bottom: 2px double #8c6a3c;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .parchment-invoice .item-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #a0825c;
+      padding: 8px 0;
+    }
+
+    .parchment-invoice .invoice-total {
+      text-align: right;
+      font-size: 1.3em;
+      font-weight: bold;
+      margin-top: 20px;
+      border-top: 2px double #8c6a3c;
+      padding-top: 10px;
+    }
+
+    @media screen and (max-width: 600px) {
+      .checkout-container {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>🛍️ Checkout Portal</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="Contactus.html">Contact Us</a></li>
+    <li><a href="Aboutus.html">About Us</a></li>
+    <li><a href="Mylibrary.html">My Library</a></li>
+    <li><a href="purchased.html">Purchased Books</a></li>
+    <li><a href="wishlist.html">Wishlist</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+  </ul>
+</nav>
+
+<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
+    <div style="color: var(--gold);">
+        ⚡ Wizard Identity: <span id="wizardName" style="color: white; font-weight: bold;"></span> 
+        (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
+    </div>
+    <div style="display: flex; gap: 15px;">
+        <a id="adminPortalLink" href="admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
+        <a href="#" onclick="AuthService.logout()" style="color: #ff4d4d; text-decoration: none; font-weight: bold;">🚪 Cast Log-Out</a>
+    </div>
+</div>
+
+<div class="checkout-container" id="checkoutFormContainer">
+  <h2>Order Summary</h2>
+  
+  <div class="summary section">
+    <ul id="orderSummary">
+      <!-- Dynamic Items -->
+    </ul>
+    <p style="margin-top: 10px; font-size: 1rem; font-weight: normal; color: #ccc;" id="discountDisplay"></p>
+    <p>Total: ₹<span id="totalAmount">0</span></p>
+  </div>
+
+  <div class="extras section">
+    <div style="margin-bottom: 15px;">
+      <label>Apply Discount Incantation (Coupon Code):
+        <input type="text" id="coupon" placeholder="Try 'ALOHOMORA' for 20% off!" oninput="applyDiscountSpell()" />
+      </label>
+    </div>
+    <div>
+      <label>Gift Card Code:
+        <input type="text" id="giftcard" placeholder="Enter gift card" />
+      </label>
+    </div>
+  </div>
+
+  <div class="payment-methods section">
+    <h3>Choose Payment Method</h3>
+    <label><input type="radio" name="payment" value="Card" checked onchange="togglePaymentFields('card-fields')"> Credit/Debit Card</label>
+    <label><input type="radio" name="payment" value="UPI" onchange="togglePaymentFields('upi-fields')"> UPI (Google Pay, PhonePe)</label>
+    <label><input type="radio" name="payment" value="Cash on Delivery" onchange="togglePaymentFields('cod-fields')"> Cash on Delivery</label>
+    
+    <!-- Dynamic inputs depending on method selected -->
+    <div id="paymentInputs" class="payment-fields">
+      <!-- Card fields -->
+      <div id="card-fields">
+        <label>Card Number: <input type="text" id="cardNumber" placeholder="1234 5678 1234 5678" maxlength="19"></label>
+        <div style="display: flex; gap: 15px; margin-top: 10px;">
+          <div style="flex: 1;"><label>Expiry: <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5"></label></div>
+          <div style="flex: 1;"><label>CVV: <input type="password" id="cardCVV" placeholder="123" maxlength="3"></label></div>
+        </div>
+      </div>
+      
+      <!-- UPI fields -->
+      <div id="upi-fields" style="display: none;">
+        <label>UPI ID: <input type="text" id="upiId" placeholder="wizard@upi"></label>
+      </div>
+
+      <!-- COD fields -->
+      <div id="cod-fields" style="display: none;">
+        <p style="font-size: 0.9rem; color: #ccc;">Owl Post delivery person will collect Cash/Gold coins upon delivery.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="place-order section">
+    <button onclick="placeOrderSpell()">Cast Payment Spell</button>
+  </div>
+</div>
+
+<!-- Simulated loader modal -->
+<div id="spellModal" class="spell-modal">
+  <div class="snitch-loader">
+    <svg width="100" height="100" viewBox="0 0 64 64">
+      <defs>
+        <radialGradient id="loaderGold" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#fff9bd" />
+          <stop offset="60%" stop-color="#ffd700" />
+          <stop offset="100%" stop-color="#9a7600" />
+        </radialGradient>
+      </defs>
+      <circle cx="32" cy="30" r="10" fill="url(#loaderGold)" filter="drop-shadow(0 0 12px #ffd700)" />
+      <path d="M 22 30 C 5 10, 0 30, 20 30" fill="none" stroke="#ffd700" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 22 30; -70 22 30; 0 22 30" dur="0.15s" repeatCount="indefinite" />
+      </path>
+      <path d="M 42 30 C 59 10, 64 30, 44 30" fill="none" stroke="#ffd700" stroke-width="2">
+        <animateTransform attributeName="transform" type="rotate" values="0 42 30; 70 42 30; 0 42 30" dur="0.15s" repeatCount="indefinite" />
+      </path>
+    </svg>
+  </div>
+  <h2 style="font-family: 'Cinzel Decorative'; text-align:center;">Verifying Enchanted Signature...</h2>
+  <p style="color: #ccc; margin-top: 10px;">Please stand by while your coins are teletransported...</p>
+</div>
+
+<!-- Parchment invoice container -->
+<div id="invoiceContainer" class="parchment-invoice">
+  <h1>Order Inscribed</h1>
+  <p style="text-align: center; font-style: italic; margin-bottom: 20px;">Issued by Gringotts Wizarding Bank</p>
+  
+  <div style="margin-bottom: 20px; font-size: 0.95em;">
+    <div><strong>Order Reference:</strong> <span id="invRef"></span></div>
+    <div><strong>Date:</strong> <span id="invDate"></span></div>
+    <div><strong>Customer Name:</strong> <span id="invCust"></span></div>
+    <div><strong>House:</strong> <span id="invHouse" style="text-transform: capitalize;"></span></div>
+    <div><strong>Payment Method:</strong> <span id="invPay"></span></div>
+  </div>
+
+  <h3 style="color: #5c3c10; border-bottom: 1px solid #8c6a3c; margin-bottom: 10px;">Purchased Tomes</h3>
+  <div id="invItems"></div>
+
+  <div class="invoice-total">
+    Total Paid: ₹<span id="invTotal"></span>
+  </div>
+
+  <div style="margin-top: 30px; text-align: center;">
+    <button onclick="window.print()" style="padding: 8px 20px; background: #8c6a3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: sans-serif;">Print Invoice</button>
+    <button onclick="window.location.href='purchased.html'" style="padding: 8px 20px; background: #372810; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: sans-serif; margin-left: 10px;">Track Delivery</button>
+  </div>
+</div>
+
+<script>
+  let originalTotal = 0;
+  let activeTotal = 0;
+  let activeBook = null;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. Load Wizard profile
+    const user = AuthService.getCurrentUser();
+    if (user) {
+        document.getElementById('wizardName').innerText = user.fullName || user.username;
+        document.getElementById('wizardHouse').innerText = user.house;
+        
+        if (user.role === 'admin') {
+            document.getElementById('adminPortalLink').style.display = 'inline-block';
+        }
+    }
+
+    // 2. Fetch checkout item
+    const orderList = document.getElementById("orderSummary");
+    const totalDisplay = document.getElementById("totalAmount");
+
+    const checkoutItem = JSON.parse(localStorage.getItem("checkoutItem"));
+
+    if (checkoutItem && checkoutItem.title && checkoutItem.price) {
+      activeBook = checkoutItem;
+      orderList.innerHTML = `<li><span>${checkoutItem.title}</span><span>₹${checkoutItem.price}</span></li>`;
+      originalTotal = parseFloat(checkoutItem.price);
+      activeTotal = originalTotal;
+      totalDisplay.textContent = activeTotal.toFixed(2);
+    } else {
+      orderList.innerHTML = "<li>Your cart is empty.</li>";
+      document.querySelector(".place-order button").disabled = true;
+    }
+  });
+
+  // Toggle payment details fields
+  function togglePaymentFields(activeId) {
+    const fields = ['card-fields', 'upi-fields', 'cod-fields'];
+    fields.forEach(id => {
+      document.getElementById(id).style.display = (id === activeId) ? 'block' : 'none';
+    });
+  }
+
+  // Live discount spelling (ALOHOMORA coupon validation)
+  function applyDiscountSpell() {
+    const code = document.getElementById("coupon").value.trim().toUpperCase();
+    const discountDisplay = document.getElementById("discountDisplay");
+    const totalDisplay = document.getElementById("totalAmount");
+
+    if (code === "ALOHOMORA") {
+      activeTotal = originalTotal * 0.8; // 20% off
+      discountDisplay.innerHTML = "🔮 <strong>Spells Cast:</strong> 'Alohomora' 20% discount unlocked!";
+      discountDisplay.style.color = "#2ecc71";
+    } else if (code === "GOLDENSNITCH") {
+      activeTotal = originalTotal * 0.5; // 50% off
+      discountDisplay.innerHTML = "🔮 <strong>Spells Cast:</strong> Caught the Golden Snitch! 50% discount unlocked!";
+      discountDisplay.style.color = "#ffd700";
+    } else {
+      activeTotal = originalTotal;
+      discountDisplay.textContent = "";
+    }
+    totalDisplay.textContent = activeTotal.toFixed(2);
+  }
+
+  // Handle Payment Form Validation & Process Order
+  function placeOrderSpell() {
+    const paymentMethod = document.querySelector("input[name='payment']:checked").value;
+    
+    // Validations
+    if (paymentMethod === "Card") {
+      const cardNum = document.getElementById("cardNumber").value.replace(/\s+/g, '');
+      const expiry = document.getElementById("cardExpiry").value.trim();
+      const cvv = document.getElementById("cardCVV").value.trim();
+
+      if (cardNum.length < 15 || cardNum.length > 16 || isNaN(cardNum)) {
+        alert("Please enter a valid Credit/Debit card number (15 or 16 digits).");
+        return;
+      }
+      if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+        alert("Please enter a valid expiry date (MM/YY format).");
+        return;
+      }
+      if (cvv.length !== 3 || isNaN(cvv)) {
+        alert("Please enter a valid CVV (3 digits).");
+        return;
+      }
+    } else if (paymentMethod === "UPI") {
+      const upiId = document.getElementById("upiId").value.trim();
+      if (!/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}$/.test(upiId)) {
+        alert("Please enter a valid UPI address (e.g. wizard@upi).");
+        return;
+      }
+    }
+
+    // Trigger spell verification loader
+    const modal = document.getElementById("spellModal");
+    modal.style.display = "flex";
+
+    setTimeout(() => {
+      // 2.5 seconds later, close loader
+      modal.style.display = "none";
+      
+      // Save order to DB
+      const user = AuthService.getCurrentUser() || { id: 'usr_guest', username: 'guest', fullName: 'Guest Wizard', house: 'gryffindor' };
+      const items = [activeBook];
+
+      const placedOrder = OrderService.placeOrder(user.id, user.username, items, paymentMethod, activeTotal);
+
+      if (placedOrder) {
+        // Clear checkout session
+        localStorage.removeItem("checkoutItem");
+
+        // Display parchment invoice
+        document.getElementById("checkoutFormContainer").style.display = "none";
+        
+        document.getElementById("invRef").innerText = placedOrder.orderId;
+        document.getElementById("invDate").innerText = placedOrder.date;
+        document.getElementById("invCust").innerText = user.fullName || user.username;
+        document.getElementById("invHouse").innerText = user.house || 'None';
+        document.getElementById("invPay").innerText = paymentMethod;
+        document.getElementById("invTotal").innerText = activeTotal.toFixed(2);
+        
+        document.getElementById("invItems").innerHTML = `
+          <div class="item-row">
+            <span>${activeBook.title}</span>
+            <span>₹${activeBook.price}</span>
+          </div>
+          ${activeTotal < originalTotal ? `
+          <div class="item-row" style="color: #27ae60; font-weight: bold;">
+            <span>Incantation Discount Applied</span>
+            <span>-₹${(originalTotal - activeTotal).toFixed(2)}</span>
+          </div>
+          ` : ''}
+        `;
+
+        document.getElementById("invoiceContainer").style.display = "block";
+      } else {
+        alert("Verification spell collapsed. Please try again.");
+      }
+    }, 2500);
+  }
+</script>
+</body>
+</html>

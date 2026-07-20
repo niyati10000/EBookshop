@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gringotts Registration - The Enchanted Archive</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+        
+        :root {
+            --gold: #FFD700;
+            --purple: #6A0DAD;
+            --deep-blue: #0A0E3F;
+            --twilight: #1A1C4D;
+            --house-color: #FFD700;
+            --house-bg: rgba(10, 14, 63, 0.85);
+        }
+
+        body {
+            font-family: 'Fauna One', serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--deep-blue);
+            color: #f0f0f0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255,215,0,0.08) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(106,13,173,0.08) 0%, transparent 20%),
+                url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .signup-container {
+            background-color: var(--house-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 35px var(--house-color);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--house-color);
+            margin: 20px;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-shadow: 0 0 15px var(--house-color);
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            background: rgba(26, 28, 77, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--house-color);
+            box-shadow: 0 0 12px var(--house-color);
+            background: rgba(26, 28, 77, 0.8);
+        }
+
+        .house-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .house-option {
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: capitalize;
+            background: rgba(10, 14, 63, 0.6);
+        }
+
+        .house-option.gryffindor { border-color: #8A1C14; color: #ffbc00; }
+        .house-option.slytherin { border-color: #1A472A; color: #2E6930; }
+        .house-option.ravenclaw { border-color: #0E1A40; color: #8bb7f0; }
+        .house-option.hufflepuff { border-color: #ECB939; color: #fdfd96; }
+
+        .house-option.active {
+            transform: scale(1.08);
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .house-option.active.gryffindor { background: #8A1C14; color: white; border-color: white; }
+        .house-option.active.slytherin { background: #1A472A; color: white; border-color: white; }
+        .house-option.active.ravenclaw { background: #0E1A40; color: white; border-color: white; }
+        .house-option.active.hufflepuff { background: #ECB939; color: black; border-color: black; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--house-color), var(--purple));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px var(--house-color);
+            transform: translateY(-2px);
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        .footer-link a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link a:hover {
+            text-shadow: 0 0 8px var(--gold);
+            color: white;
+        }
+
+        /* Float effects */
+        .sparkle-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.6) 0%, transparent 70%);
+            pointer-events: none;
+            animation: pulse-orb 4s infinite alternate;
+        }
+
+        @keyframes pulse-orb {
+            0% { transform: scale(0.8) translateY(0); opacity: 0.3; }
+            100% { transform: scale(1.2) translateY(-20px); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container" id="signupContainer">
+        <!-- Floating orbs -->
+        <div class="sparkle-orb" style="width: 100px; height: 100px; left: -30px; top: -30px;"></div>
+        <div class="sparkle-orb" style="width: 150px; height: 150px; right: -40px; bottom: -40px; animation-delay: 2s;"></div>
+
+        <h2>Wizard Registry</h2>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="fullName">Wizard Name</label>
+                <input type="text" id="fullName" placeholder="e.g., Harry Potter" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="username">Owl Address (Username)</label>
+                <input type="text" id="username" placeholder="e.g., chosenone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Security Spell (Password)</label>
+                <input type="password" id="password" placeholder="Enter secret keys" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Ministry Role</label>
+                <select id="role">
+                    <option value="user" selected>Witch/Wizard (User)</option>
+                    <option value="admin">Shopkeeper/Ministry Official (Admin)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Hogwarts House</label>
+                <div class="house-selector">
+                    <div class="house-option gryffindor active" onclick="selectHouse('gryffindor')">Gryffindor</div>
+                    <div class="house-option slytherin" onclick="selectHouse('slytherin')">Slytherin</div>
+                    <div class="house-option ravenclaw" onclick="selectHouse('ravenclaw')">Ravenclaw</div>
+                    <div class="house-option hufflepuff" onclick="selectHouse('hufflepuff')">Hufflepuff</div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Sign Scroll</button>
+        </form>
+
+        <div class="footer-link">
+            Already registered? <a href="login.html">Enter Platform 9¾</a>
+        </div>
+    </div>
+
+    <!-- DB and AuthService Scripts -->
+    <script src="js/database/db.js"></script>
+    <script src="js/services/authService.js"></script>
+    <script src="js/theme.js"></script>
+    
+    <script>
+        let selectedHouse = 'gryffindor';
+
+        function selectHouse(house) {
+            selectedHouse = house;
+            
+            // Remove active classes
+            document.querySelectorAll('.house-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            
+            // Add active class
+            document.querySelector(`.house-option.${house}`).classList.add('active');
+
+            // Apply preview theme colors
+            const container = document.getElementById('signupContainer');
+            const root = document.documentElement;
+
+            switch (house) {
+                case 'gryffindor':
+                    root.style.setProperty('--house-color', '#FFD700');
+                    root.style.setProperty('--house-bg', 'rgba(138, 28, 20, 0.85)');
+                    break;
+                case 'slytherin':
+                    root.style.setProperty('--house-color', '#2E6930');
+                    root.style.setProperty('--house-bg', 'rgba(26, 71, 42, 0.85)');
+                    break;
+                case 'ravenclaw':
+                    root.style.setProperty('--house-color', '#8bb7f0');
+                    root.style.setProperty('--house-bg', 'rgba(14, 26, 64, 0.85)');
+                    break;
+                case 'hufflepuff':
+                    root.style.setProperty('--house-color', '#ECB939');
+                    root.style.setProperty('--house-bg', 'rgba(55, 46, 41, 0.85)');
+                    break;
+            }
+        }
+
+        // Handle Signup submit
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+
+            if (!fullName || !username || !password) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            const response = AuthService.signup(username, fullName, password, role, selectedHouse);
+            
+            if (response.success) {
+                alert("Wizard registered successfully! You may now log in.");
+                window.location.href = 'login.html';
+            } else {
+                alert(response.message);
+            }
+        });
+    </script>
+</body>
+</html>

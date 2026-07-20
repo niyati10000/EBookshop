@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Wishlist - The Book Nook</title>
+  <!-- Magic Backend Services -->
+  <script src="js/database/db.js"></script>
+  <script src="js/services/authService.js"></script>
+  <script>
+      AuthService.protectRoute();
+  </script>
+  <script src="js/theme.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+    
+    :root {
+      --gold: #FFD700;
+      --purple: #6A0DAD;
+      --deep-blue: #0A0E3F;
+      --twilight: #1A1C4D;
+    }
+
+    body {
+      font-family: 'Fauna One', serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--deep-blue);
+      color: #f0f0f0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(106,13,173,0.1) 0%, transparent 20%),
+        url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    header {
+      position: relative;
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(10,14,63,0.9), rgba(26,28,77,0.7));
+      border-bottom: 2px solid var(--gold);
+      font-family: 'Cinzel Decorative', cursive;
+      color: var(--gold);
+      font-size: 2.2rem;
+      text-shadow: 0 0 10px rgba(255,215,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      background: rgba(26, 28, 77, 0.5);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 15px;
+      padding: 5px 12px;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+    }
+
+    nav ul li a:hover {
+      color: var(--gold);
+      text-shadow: 0 0 8px var(--gold);
+      background: rgba(106,13,173,0.3);
+    }
+
+    .wishlist-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .wishlist-item {
+      background-color: rgba(26, 28, 77, 0.6);
+      border: 1px solid rgba(255,215,0,0.2);
+      box-shadow: 0 0 20px rgba(106,13,173,0.3);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wishlist-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+      border-color: var(--gold);
+    }
+
+    .wishlist-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+    }
+
+    .wishlist-info {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wishlist-info h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .wishlist-info p {
+      margin: 5px 0;
+      color: #ccc;
+      font-size: 0.85rem;
+    }
+
+    .wishlist-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .heart {
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .heart:hover {
+      transform: scale(1.2);
+    }
+
+    .wishlist-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .wishlist-buttons button {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--gold);
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 0.75rem;
+      transition: all 0.3s ease;
+      color: white;
+      background-color: var(--purple);
+    }
+
+    .wishlist-buttons button:hover {
+      filter: brightness(1.2);
+    }
+
+    .wishlist-buttons button.remove-btn {
+      background-color: #c0392b;
+      border-color: #c0392b;
+    }
+
+    .wishlist-buttons button.remove-btn:hover {
+      background-color: #962d22;
+    }
+
+    section.cover-upload {
+      padding: 40px;
+      background-color: rgba(26, 28, 77, 0.4);
+      border-top: 2px solid var(--gold);
+      margin-top: 40px;
+    }
+
+    section.cover-upload form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    section.cover-upload h2 {
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    section.cover-upload label {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    section.cover-upload input {
+      padding: 12px;
+      background: rgba(26, 28, 77, 0.5);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      width: 100%;
+      margin-top: 8px;
+      transition: all 0.3s ease;
+    }
+
+    section.cover-upload input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    section.cover-upload button {
+      padding: 12px;
+      background: linear-gradient(to right, var(--purple), var(--deep-blue));
+      border: 1px solid var(--gold);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cinzel Decorative', cursive;
+      font-weight: bold;
+    }
+
+    section.cover-upload button:hover {
+      filter: brightness(1.2);
+      box-shadow: 0 0 12px var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+<header>💖 My Wishlist</header>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="Contactus.html">Contact Us</a></li>
+    <li><a href="Aboutus.html">About Us</a></li>
+    <li><a href="Mylibrary.html">My Library</a></li>
+    <li><a href="purchased.html">Purchased Books</a></li>
+    <li><a href="wishlist.html">Wishlist</a></li>
+    <li><a href="checkout.html">Checkout</a></li>
+  </ul>
+</nav>
+
+<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
+    <div style="color: var(--gold);">
+        ⚡ Wizard Identity: <span id="wizardName" style="color: white; font-weight: bold;"></span> 
+        (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
+    </div>
+    <div style="display: flex; gap: 15px;">
+        <a id="adminPortalLink" href="admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
+        <a href="#" onclick="AuthService.logout()" style="color: #ff4d4d; text-decoration: none; font-weight: bold;">🚪 Cast Log-Out</a>
+    </div>
+</div>
+
+<div class="wishlist-container" id="wishlistContainer">
+  <!-- Wishlist items will be inserted dynamically here -->
+</div>
+
+<!-- Cover Upload Section -->
+<section class="cover-upload">
+  <h2>📚 Add Cover Image to Wishlist Book</h2>
+  <form id="wishlistCoverForm">
+    <label>
+      Book Title:
+      <input type="text" id="wishlistBookTitle" placeholder="Enter book title" required>
+    </label>
+    <label>
+      Cover Image URL:
+      <input type="text" id="wishlistCoverImageUrl" placeholder="Paste image URL" required>
+    </label>
+    <button type="submit">Save Cover</button>
+  </form>
+</section>
+
+<script>
+  // Load wishlist from localStorage
+  document.addEventListener("DOMContentLoaded", function () {
+    // Load profile
+    const user = AuthService.getCurrentUser();
+    if (user) {
+        document.getElementById('wizardName').innerText = user.fullName || user.username;
+        document.getElementById('wizardHouse').innerText = user.house;
+        
+        if (user.role === 'admin') {
+            document.getElementById('adminPortalLink').style.display = 'inline-block';
+        }
+    }
+
+    renderWishlist();
+  });
+
+  function renderWishlist() {
+    const wishlistContainer = document.getElementById("wishlistContainer");
+    const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const covers = JSON.parse(localStorage.getItem("coverImages")) || {};
+
+    if (wishlist.length === 0) {
+      wishlistContainer.innerHTML = "<p style='font-size: 1.2rem; grid-column: 1/-1; text-align: center; color: #ccc;'>Your wishlist is empty 😢</p>";
+      return;
+    }
+
+    wishlistContainer.innerHTML = '';
+
+    wishlist.forEach((item) => {
+      // Find book in DB to get real author and cover if they are missing
+      const dbBook = window.DB ? window.DB.findOne('books', b => b.title.toLowerCase() === item.title.toLowerCase()) : null;
+      
+      const authorName = item.author || (dbBook ? dbBook.author : 'Unknown Author');
+      const imageSrc = covers[item.title] || item.imgSrc || item.image || (dbBook ? dbBook.imgSrc : 'default.jpg');
+      const priceVal = item.price || (dbBook ? dbBook.price : '0');
+
+      const itemHTML = `
+        <div class="wishlist-item">
+          <img src="${imageSrc}" alt="Book Cover" onerror="this.src='book1.jpg'">
+          <div class="wishlist-info">
+            <div>
+              <h3>${item.title}</h3>
+              <p>by ${authorName}</p>
+            </div>
+            <div>
+              <div class="wishlist-actions">
+                <span class="price">₹${priceVal}</span>
+                <span class="heart" onclick="removeFromWishlist('${item.title}')">❤️</span>
+              </div>
+              <div class="wishlist-buttons">
+                <button onclick="buyNow('${item.title}')">Buy Now</button>
+                <button class="remove-btn" onclick="removeFromWishlist('${item.title}')">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      wishlistContainer.insertAdjacentHTML("beforeend", itemHTML);
+    });
+  }
+
+  // Remove item from wishlist
+  window.removeFromWishlist = function(title) {
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    wishlist = wishlist.filter(item => item.title.toLowerCase() !== title.toLowerCase());
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    renderWishlist();
+  }
+
+  // Buy now function - sends item to checkout with correct key name
+  window.buyNow = function(title) {
+    const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const item = wishlist.find(book => book.title.toLowerCase() === title.toLowerCase());
+    const dbBook = window.DB ? window.DB.findOne('books', b => b.title.toLowerCase() === title.toLowerCase()) : null;
+
+    if (item || dbBook) {
+      const checkoutItem = {
+        title: item ? item.title : dbBook.title,
+        price: item ? item.price : dbBook.price,
+        imgSrc: item ? (item.imgSrc || item.image) : dbBook.imgSrc,
+        author: item ? item.author : dbBook.author
+      };
+      
+      localStorage.setItem("checkoutItem", JSON.stringify(checkoutItem));  // Save selected item
+      window.location.href = "checkout.html"; // Redirect to checkout
+    }
+  }
+
+  // Save cover image linked to title
+  const wishlistCoverForm = document.getElementById("wishlistCoverForm");
+
+  if (wishlistCoverForm) {
+    wishlistCoverForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const title = document.getElementById("wishlistBookTitle").value.trim();
+      const url = document.getElementById("wishlistCoverImageUrl").value.trim();
+
+      let covers = JSON.parse(localStorage.getItem("coverImages")) || {};
+      covers[title] = url;
+      localStorage.setItem("coverImages", JSON.stringify(covers));
+      alert("Cover image saved for wishlist book!");
+      wishlistCoverForm.reset();
+      renderWishlist();
+    });
+  }
+</script>
+</body>
+</html>
