@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Setup dynamic golden snitch cursor with wing-flapping SMIL animation
 function initSnitchCursor() {
+    // If on mystery page, disable the Snitch cursor drawing and keep cursor hidden
+    if (window.location.pathname.includes('mystery.html')) {
+        const cursorStyle = document.createElement('style');
+        cursorStyle.innerHTML = `
+            body, html, a, button, input, select, textarea {
+                cursor: none !important;
+            }
+        `;
+        document.head.appendChild(cursorStyle);
+        return;
+    }
+
     // Add global style to hide browser default cursor
     const cursorStyle = document.createElement('style');
     cursorStyle.innerHTML = `

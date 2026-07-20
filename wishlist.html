@@ -11,7 +11,7 @@
   </script>
   <script src="js/theme.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Fauna+One&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&display=swap');
     
     :root {
       --gold: #FFD700;
@@ -21,24 +21,18 @@
     }
 
     body {
-      font-family: 'Fauna One', serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
       padding: 0;
       background-color: var(--deep-blue);
       color: #f0f0f0;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
-        radial-gradient(circle at 90% 80%, rgba(106,13,173,0.1) 0%, transparent 20%),
-        url('https://images.unsplash.com/photo-1531685250784-7569952593d2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-      background-attachment: fixed;
-      background-size: cover;
     }
 
     header {
       position: relative;
       padding: 30px 20px;
       text-align: center;
-      background: linear-gradient(to bottom, rgba(10,14,63,0.9), rgba(26,28,77,0.7));
+      background: linear-gradient(to bottom, rgba(10,14,63,0.95), rgba(26,28,77,0.85));
       border-bottom: 2px solid var(--gold);
       font-family: 'Cinzel Decorative', cursive;
       color: var(--gold);
@@ -48,7 +42,7 @@
     }
 
     nav {
-      background: rgba(26, 28, 77, 0.5);
+      background: rgba(26, 28, 77, 0.8);
       padding: 12px 0;
       border-bottom: 1px solid rgba(255,215,0,0.2);
     }
@@ -66,7 +60,6 @@
       color: white;
       text-decoration: none;
       font-weight: bold;
-      font-family: 'Cinzel Decorative', cursive;
       font-size: 15px;
       padding: 5px 12px;
       transition: all 0.3s ease;
@@ -75,8 +68,7 @@
 
     nav ul li a:hover {
       color: var(--gold);
-      text-shadow: 0 0 8px var(--gold);
-      background: rgba(106,13,173,0.3);
+      background: rgba(255,215,0,0.15);
     }
 
     .wishlist-container {
@@ -91,8 +83,7 @@
     .wishlist-item {
       background-color: rgba(26, 28, 77, 0.6);
       border: 1px solid rgba(255,215,0,0.2);
-      box-shadow: 0 0 20px rgba(106,13,173,0.3);
-      border-radius: 15px;
+      border-radius: 12px;
       overflow: hidden;
       transition: all 0.3s ease;
       position: relative;
@@ -103,7 +94,6 @@
 
     .wishlist-item:hover {
       transform: translateY(-5px);
-      box-shadow: 0 5px 20px rgba(255,215,0,0.4);
       border-color: var(--gold);
     }
 
@@ -170,7 +160,6 @@
       border-radius: 5px;
       cursor: pointer;
       font-weight: bold;
-      font-family: 'Cinzel Decorative', cursive;
       font-size: 0.75rem;
       transition: all 0.3s ease;
       color: white;
@@ -212,7 +201,7 @@
     }
 
     section.cover-upload label {
-      font-family: 'Cinzel Decorative', cursive;
+      font-weight: bold;
       font-size: 0.85rem;
       color: var(--gold);
     }
@@ -232,7 +221,6 @@
 
     section.cover-upload input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
     }
 
     section.cover-upload button {
@@ -242,13 +230,11 @@
       color: white;
       border-radius: 8px;
       cursor: pointer;
-      font-family: 'Cinzel Decorative', cursive;
       font-weight: bold;
     }
 
     section.cover-upload button:hover {
       filter: brightness(1.2);
-      box-shadow: 0 0 12px var(--gold);
     }
   </style>
 </head>
@@ -269,7 +255,7 @@
   </ul>
 </nav>
 
-<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
+<div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
     <div style="color: var(--gold);">
         ⚡ Wizard Identity: <span id="wizardName" style="color: white; font-weight: bold;"></span> 
         (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
