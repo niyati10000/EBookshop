@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Bookstore</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../style.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -96,11 +96,11 @@
 </head>
 <body>
     <header>
-        <div class="logo"><img src="library_logo.jpg" alt="Library Logo"></div>
+        <div class="logo"><img src="../images/library_logo.jpg" alt="Library Logo"></div>
         <div class="search-cart">
             <input type="text" placeholder="Search books, authors, publishers...">
             <button>Search</button>
-            <div class="cart"><img src="cart_icon.png" alt="Cart"></div>
+            <div class="cart"><img src="../images/cart_icon.png" alt="Cart"></div>
         </div>
     </header>
     
@@ -117,7 +117,7 @@
     </nav>
     
     <div class="cover">
-        <img src="cover_photo.jpg" alt="Cover Image">
+        <img src="../images/cover_photo.jpg" alt="Cover Image">
     </div>
 
     <section class="genres">
@@ -139,33 +139,33 @@
     <section class="book-section">
         <h2>Best Selling Books</h2>
         <div class="book-grid">
-            <div class="book"><img src="book1.jpg" alt="Book 1"></div>
-            <div class="book"><img src="book2.jpg" alt="Book 2"></div>
-            <div class="book"><img src="book3.jpg" alt="Book 3"></div>
-            <div class="book"><img src="book4.jpg" alt="Book 4"></div>
+            <div class="book"><img src="../images/book1.jpg" alt="Book 1"></div>
+            <div class="book"><img src="../images/book2.jpg" alt="Book 2"></div>
+            <div class="book"><img src="../images/book3.jpg" alt="Book 3"></div>
+            <div class="book"><img src="../images/book4.jpg" alt="Book 4"></div>
         </div>
     </section>
     
     <section class="book-section">
         <h2>New Arrivals</h2>
         <div class="book-grid">
-            <div class="book"><img src="book5.jpg" alt="Book 5"></div>
-            <div class="book"><img src="book6.jpg" alt="Book 6"></div>
-            <div class="book"><img src="book7.jpg" alt="Book 7"></div>
-            <div class="book"><img src="book8.jpg" alt="Book 8"></div>
-            <div class="book"><img src="book9.jpg" alt="Book 9"></div>
-            <div class="book"><img src="book10.jpg" alt="Book 10"></div>
+            <div class="book"><img src="../images/book5.jpg" alt="Book 5"></div>
+            <div class="book"><img src="../images/book6.jpg" alt="Book 6"></div>
+            <div class="book"><img src="../images/book7.jpg" alt="Book 7"></div>
+            <div class="book"><img src="../images/book8.jpg" alt="Book 8"></div>
+            <div class="book"><img src="../images/book9.jpg" alt="Book 9"></div>
+            <div class="book"><img src="../images/book10.jpg" alt="Book 10"></div>
         </div>
     </section>
     
     <section class="book-section">
         <h2>Featured Books</h2>
         <div class="book-grid">
-            <div class="book"><img src="book11.jpg" alt="Book 11"></div>
-            <div class="book"><img src="book12.jpg" alt="Book 12"></div>
-            <div class="book"><img src="book13.jpg" alt="Book 13"></div>
-            <div class="book"><img src="book14.jpg" alt="Book 14"></div>
-            <div class="book"><img src="book15.jpg" alt="Book 15"></div>
+            <div class="book"><img src="../images/book11.jpg" alt="Book 11"></div>
+            <div class="book"><img src="../images/book12.jpg" alt="Book 12"></div>
+            <div class="book"><img src="../images/book13.jpg" alt="Book 13"></div>
+            <div class="book"><img src="../images/book14.jpg" alt="Book 14"></div>
+            <div class="book"><img src="../images/book15.jpg" alt="Book 15"></div>
         </div>
     </section>
     
@@ -215,7 +215,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Bookstore</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../style.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -337,11 +337,11 @@
 </head>
 <body>
     <header>
-        <div class="logo"><img src="library_logo.jpg" alt="Library Logo"></div>
+        <div class="logo"><img src="../images/library_logo.jpg" alt="Library Logo"></div>
         <div class="search-cart">
             <input type="text" placeholder="Search books, authors, publishers...">
             <button>Search</button>
-            <div class="cart"><img src="cart_icon.png" alt="Cart"></div>
+            <div class="cart"><img src="../images/cart_icon.png" alt="Cart"></div>
         </div>
     </header>
     
@@ -358,7 +358,7 @@
     </nav>
     
     <div class="cover">
-        <img src="cover_photo.jpg" alt="Cover Image">
+        <img src="../images/cover_photo.jpg" alt="Cover Image">
     </div>
 
     <section class="genres">
@@ -384,7 +384,7 @@
                 for (let i = 1; i <= 4; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -400,7 +400,7 @@
                 for (let i = 5; i <= 10; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -416,7 +416,7 @@
                 for (let i = 11; i <= 15; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -461,7 +461,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Bookstore</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../style.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -669,7 +669,7 @@
 </head>
 <body>
     <header>
-        <div class="logo"><img src="booklogo.jpg" alt="Library Logo"></div>
+        <div class="logo"><img src="../images/booklogo.jpg" alt="Library Logo"></div>
         <div class="tagline">Your Gateway to Infinite Stories</div>
     </header>
     
@@ -678,7 +678,7 @@
         <div class="search-cart">
             <input type="text" placeholder="Search books, authors, publishers...">
             <button>Search</button>
-            <div class="cart"><img src="cart.png" alt="Cart"></div>
+            <div class="cart"><img src="../images/cart.png" alt="Cart"></div>
         </div>
     </div>
 
@@ -695,7 +695,7 @@
     </nav>
 
     <div class="cover">
-        <img src="cover.jpg" alt="Cover Image">
+        <img src="../images/cover.jpg" alt="Cover Image">
     </div>
 
     <section class="genres">
@@ -722,7 +722,7 @@
                 for (let i = 1; i <= 4; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -772,7 +772,7 @@ function getRandomColor() {
                 for (let i = 5; i <= 10; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -788,7 +788,7 @@ function getRandomColor() {
                 for (let i = 11; i <= 15; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -825,7 +825,7 @@ final <code>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Bookstore</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../style.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -1049,7 +1049,7 @@ final <code>
 </head>
 <body>
     <header>
-        <div class="logo"><img src="booklogo.jpg" alt="Library Logo"></div>
+        <div class="logo"><img src="../images/booklogo.jpg" alt="Library Logo"></div>
         <div class="tagline">Your Gateway to Infinite Stories</div>
     </header>
     
@@ -1059,7 +1059,7 @@ final <code>
         <div class="search-cart">
             <input type="text" placeholder="Search books, authors, publishers...">
             <button>Search</button>
-            <div class="cart"><img src="cart.png" alt="Cart"></div>
+            <div class="cart"><img src="../images/cart.png" alt="Cart"></div>
         </div>
     </div>
 
@@ -1076,7 +1076,7 @@ final <code>
     </nav>
 
     <div class="cover">
-        <img src="cover.jpg" alt="Cover Image">
+        <img src="../images/cover.jpg" alt="Cover Image">
     </div>
 
     <section class="genres">
@@ -1103,7 +1103,7 @@ final <code>
                 for (let i = 1; i <= 4; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -1153,7 +1153,7 @@ function getRandomColor() {
                 for (let i = 5; i <= 10; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
@@ -1169,7 +1169,7 @@ function getRandomColor() {
                 for (let i = 11; i <= 15; i++) {
                     document.write(`
                         <div class="book" onclick="showRating(this)" onmouseleave="hideRating(this)">
-                            <img src="book${i}.jpg" alt="Book ${i}">
+                            <img src="../images/book${i}.jpg" alt="Book ${i}">
                             <div class="rating"></div>
                         </div>
                     `);
