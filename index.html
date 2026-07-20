@@ -484,13 +484,13 @@
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="shop.html">Spellbooks</a></li>
-                <li><a href="Contactus.html">Send Owl</a></li>
-                <li><a href="Aboutus.html">Our Magic</a></li>
-                <li><a href="Mylibrary.html">Tomes</a></li>
-                <li><a href="purchased.html">Artifacts</a></li>
-                <li><a href="wishlist.html">Wish Scroll</a></li>
-                <li><a href="checkout.html">Enchantment</a></li>
+                <li><a href="pages/shop.html">Spellbooks</a></li>
+                <li><a href="pages/Contactus.html">Send Owl</a></li>
+                <li><a href="pages/Aboutus.html">Our Magic</a></li>
+                <li><a href="pages/Mylibrary.html">Tomes</a></li>
+                <li><a href="pages/purchased.html">Artifacts</a></li>
+                <li><a href="pages/wishlist.html">Wish Scroll</a></li>
+                <li><a href="pages/checkout.html">Enchantment</a></li>
             </ul>
         </nav>
         <div id="wizardBadge" style="background: rgba(26, 28, 77, 0.4); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; font-family: 'Cinzel Decorative', cursive;">
@@ -499,7 +499,7 @@
                 (<span id="wizardHouse" style="text-transform: capitalize;"></span>)
             </div>
             <div style="display: flex; gap: 15px;">
-                <a id="adminPortalLink" href="admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
+                <a id="adminPortalLink" href="pages/admin.html" style="color: var(--gold); text-decoration: none; display: none; font-weight: bold;">🏰 Ministry Control</a>
                 <a href="#" onclick="AuthService.logout()" style="color: #ff4d4d; text-decoration: none; font-weight: bold;">🚪 Cast Log-Out</a>
             </div>
         </div>
@@ -518,55 +518,55 @@
         <section class="section">
             <h2 class="section-title">Magical Genres</h2>
             <div class="genre-list">
-                <a href="fiction.html" class="genre-link">
+                <a href="pages/fiction.html" class="genre-link">
                     <div class="genre">
                         <img src="images/fiction.jpg" alt="Fiction Books">
                         <span>Ancient Tomes</span>
                     </div>
                 </a>
-                <a href="nonfiction.html" class="genre-link">
+                <a href="pages/nonfiction.html" class="genre-link">
                     <div class="genre">
                         <img src="images/nonfiction.jpg" alt="Non-Fiction Books">
                         <span>Arcane Knowledge</span>
                     </div>
                 </a>
-                <a href="mystery.html" class="genre-link">
+                <a href="pages/mystery.html" class="genre-link">
                     <div class="genre">
                         <img src="images/mystry.jpg" alt="Mystery Books">
                         <span>Mystery Scrolls</span>
                     </div>
                 </a>
-                <a href="romance.html" class="genre-link">
+                <a href="pages/romance.html" class="genre-link">
                     <div class="genre">
                         <img src="images/romance.jpg" alt="Romance Books">
                         <span>Love Potions</span>
                     </div>
                 </a>
-                <a href="fantasy.html" class="genre-link">
+                <a href="pages/fantasy.html" class="genre-link">
                     <div class="genre">
                         <img src="images/fantasy.jpg" alt="Fantasy Books">
                         <span>Fantasy Grimoires</span>
                     </div>
                 </a>
-                <a href="science.html" class="genre-link">
+                <a href="pages/science.html" class="genre-link">
                     <div class="genre">
                         <img src="images/science.jpg" alt="Science Books">
                         <span>Alchemy</span>
                     </div>
                 </a>
-                <a href="horror.html" class="genre-link">
+                <a href="pages/horror.html" class="genre-link">
                     <div class="genre">
                         <img src="images/horror.jpg" alt="Horror Books">
                         <span>Dark Arts</span>
                     </div>
                 </a>
-                <a href="biography.html" class="genre-link">
+                <a href="pages/biography.html" class="genre-link">
                     <div class="genre">
                         <img src="images/biography.jpg" alt="Biography Books">
                         <span>Wizard Biographies</span>
                     </div>
                 </a>
-                <a href="selfhelp.html" class="genre-link">
+                <a href="pages/selfhelp.html" class="genre-link">
                     <div class="genre">
                         <img src="images/selfhelp.jpg" alt="Self-Help Books">
                         <span>Spellcraft</span>
@@ -754,7 +754,7 @@
                 const book = BookService.getBook(bookId);
                 if (book) {
                     localStorage.setItem('checkoutItem', JSON.stringify(book));
-                    window.location.href = 'checkout.html';
+                    window.location.href = 'pages/checkout.html';
                 }
             }
 

@@ -47,7 +47,8 @@ const AuthService = {
         localStorage.removeItem('currentUser');
         localStorage.removeItem('checkoutItem');
         localStorage.removeItem('wishlist');
-        window.location.href = 'login.html';
+        const inPages = window.location.pathname.includes('/pages/');
+        window.location.href = inPages ? 'login.html' : 'pages/login.html';
     },
 
     // Get currently logged-in user
@@ -65,7 +66,8 @@ const AuthService = {
     protectRoute() {
         const user = this.getCurrentUser();
         if (!user) {
-            window.location.href = 'login.html';
+            const inPages = window.location.pathname.includes('/pages/');
+            window.location.href = inPages ? 'login.html' : 'pages/login.html';
         }
     },
 
@@ -73,7 +75,8 @@ const AuthService = {
     protectAdminRoute() {
         const user = this.getCurrentUser();
         if (!user || user.role !== 'admin') {
-            window.location.href = 'index.html';
+            const inPages = window.location.pathname.includes('/pages/');
+            window.location.href = inPages ? '../index.html' : 'index.html';
         }
     }
 };
