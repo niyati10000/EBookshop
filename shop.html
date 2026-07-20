@@ -277,7 +277,7 @@
             
             bookDiv.innerHTML = `
                 <button class="wishlist-btn ${savedClass}" onclick="event.stopPropagation(); toggleWishlist(this, '${book.id}')"></button>
-                <img src="${book.imgSrc}" alt="${book.title}" onerror="this.src='book1.jpg'">
+                <img src="${book.imgSrc}" alt="${book.title}" onerror="this.src='images/book1.jpg'">
                 <div class="title">${book.title}</div>
                 <div class="price">₹${book.price}</div>
                 <button class="buy-now" onclick="event.stopPropagation(); buyNow('${book.id}')">Buy Now</button>
